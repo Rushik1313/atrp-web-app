@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ATRP Research Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-design-system.css') }}">
+    <style>
+        /* Dashboard-specific styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-6);
+            margin-top: var(--space-8);
+        }
+
+        @media (min-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--gradient-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-base);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            padding: var(--space-6);
+            margin-top: var(--space-8);
+        }
+
+        .navbar {
+            background: var(--gradient-primary);
+            padding: var(--space-4) 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: var(--space-6);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+        }
+
+        .recent-searches {
+            margin-top: var(--space-8);
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--gray-200);
+            transition: background-color var(--transition-fast);
+        }
+
+        .search-item:hover {
+            background: var(--gray-50);
+        }
+
+        .search-query {
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        .search-meta {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .search-time {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .hero-section {
+            background: var(--gradient-hero);
+            color: white;
+            padding: var(--space-16) 0;
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-8);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: var(--space-8);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto var(--space-4);
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .quick-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="flex items-center justify-between">
+                <div class="nav-brand">
+                    <div style="width: 32px; height: 32px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        🧪
+                    </div>
+                    <span>ATRP Research Hub</span>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Search</a></li>
+                    <li><a href="/dashboard" class="nav-link active">Dashboard</a></li>
+                    <li><a href="/library" class="nav-link">Library</a></li>
+                    <li><a href="/analytics" class="nav-link">Analytics</a></li>
+                </ul>
+                
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="btn btn-ghost" style="color: white;">🌙</button>
+                    <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        👤
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="h1 animate-fade-in-up">Research Dashboard</h1>
+            <p class="text-xl animate-fade-in-up" style="animation-delay: 200ms; margin-top: var(--space-4); opacity: 0.9;">
+                Monitor your research progress and explore insights
+            </p>
+            <div class="quick-actions animate-fade-in-up" style="animation-delay: 400ms;">
+                <a href="/" class="btn btn-secondary">New Search</a>
+                <a href="/library" class="btn btn-ghost" style="color: white; border-color: rgba(255,255,255,0.3);">Browse Library</a>
+                <button class="btn btn-ghost" style="color: white; border-color: rgba(255,255,255,0.3);" onclick="exportData()">Export Data</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Statistics Grid -->
+        <section class="dashboard-grid">
+            <div class="card stat-card animate-on-scroll">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="totalSearches">0</div>
+                    <h3 class="h5 text-gray-600">Total Searches</h3>
+                    <p class="text-sm text-gray-500 mt-2">
+                        <span class="text-green-600">↗ 12%</span> from last month
+                    </p>
+                </div>
+            </div>
+
+            <div class="card stat-card animate-on-scroll">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="documentsIndexed">0</div>
+                    <h3 class="h5 text-gray-600">Documents Indexed</h3>
+                    <p class="text-sm text-gray-500 mt-2">
+                        <span class="text-blue-600">→ 2.3K</span> new this week
+                    </p>
+                </div>
+            </div>
+
+            <div class="card stat-card animate-on-scroll">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="aiQueries">0</div>
+                    <h3 class="h5 text-gray-600">AI Queries</h3>
+                    <p class="text-sm text-gray-500 mt-2">
+                        <span class="text-purple-600">↗ 28%</span> success rate
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="chart-container animate-on-scroll">
+            <h2 class="h3 mb-6">Search Trends</h2>
+            <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--gray-500);">
+                <div class="text-center">
+                    <div class="loading-spinner" style="margin: 0 auto var(--space-4);"></div>
+                    <p>Loading search analytics...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Searches -->
+        <section class="recent-searches animate-on-scroll">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="h4 m-0">Recent Searches</h2>
+                </div>
+                <div class="card-body p-0">
+                    <div id="recentSearchesList">
+                        <div class="search-item">
+                            <div>
+                                <div class="search-query">photo-ATRP methylene blue</div>
+                                <div class="search-meta">Conversational AI • 24 results</div>
+                            </div>
+                            <div class="search-time">2 min ago</div>
+                        </div>
+                        <div class="search-item">
+                            <div>
+                                <div class="search-query">polymerization kinetics</div>
+                                <div class="search-meta">Standard Search • 156 results</div>
+                            </div>
+                            <div class="search-time">15 min ago</div>
+                        </div>
+                        <div class="search-item">
+                            <div>
+                                <div class="search-query">copper catalysis ATRP</div>
+                                <div class="search-meta">Conversational AI • 89 results</div>
+                            </div>
+                            <div class="search-time">1 hour ago</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-secondary btn-sm">View All Searches</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="feature-grid">
+            <div class="card feature-card animate-on-scroll">
+                <div class="feature-icon">🔍</div>
+                <h3 class="h5">Advanced Search</h3>
+                <p class="text-sm text-gray-600">Search across thousands of research documents with AI-powered queries</p>
+                <a href="/" class="btn btn-primary btn-sm mt-4">Start Searching</a>
+            </div>
+
+            <div class="card feature-card animate-on-scroll">
+                <div class="feature-icon">📊</div>
+                <h3 class="h5">Analytics</h3>
+                <p class="text-sm text-gray-600">Track research trends and discover insights from your search patterns</p>
+                <a href="/analytics" class="btn btn-primary btn-sm mt-4">View Analytics</a>
+            </div>
+
+            <div class="card feature-card animate-on-scroll">
+                <div class="feature-icon">📚</div>
+                <h3 class="h5">Research Library</h3>
+                <p class="text-sm text-gray-600">Browse and organize your research documents with smart filtering</p>
+                <a href="/library" class="btn btn-primary btn-sm mt-4">Browse Library</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/modern-components.js') }}"></script>
+    <script>
+        // Dashboard-specific JavaScript
+        class Dashboard {
+            constructor() {
+                this.init();
+            }
+
+            async init() {
+                await this.loadStats();
+                this.animateNumbers();
+                this.loadRecentSearches();
+                this.setupEventListeners();
+            }
+
+            async loadStats() {
+                try {
+                    // Simulate API call - replace with actual endpoint
+                    const stats = await this.fetchStats();
+                    
+                    // Update stat numbers
+                    document.getElementById('totalSearches').textContent = stats.totalSearches || '1,247';
+                    document.getElementById('documentsIndexed').textContent = stats.documentsIndexed || '45,892';
+                    document.getElementById('aiQueries').textContent = stats.aiQueries || '658';
+                    
+                } catch (error) {
+                    console.error('Failed to load stats:', error);
+                    window.toast.error('Failed to load dashboard statistics');
+                }
+            }
+
+            async fetchStats() {
+                // Replace with actual API endpoint
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        resolve({
+                            totalSearches: '1,247',
+                            documentsIndexed: '45,892',
+                            aiQueries: '658'
+                        });
+                    }, 1000);
+                });
+            }
+
+            animateNumbers() {
+                const numbers = document.querySelectorAll('.stat-number');
+                numbers.forEach(number => {
+                    const target = parseInt(number.textContent.replace(/,/g, ''));
+                    if (isNaN(target)) return;
+                    
+                    let current = 0;
+                    const increment = target / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        number.textContent = Math.floor(current).toLocaleString();
+                    }, 30);
+                });
+            }
+
+            async loadRecentSearches() {
+                try {
+                    // In a real app, this would fetch from your API
+                    // const searches = await fetch('/api/recent-searches').then(r => r.json());
+                    
+                    // For now, we'll use the static data already in the HTML
+                    console.log('Recent searches loaded');
+                } catch (error) {
+                    console.error('Failed to load recent searches:', error);
+                }
+            }
+
+            setupEventListeners() {
+                // Add any dashboard-specific event listeners here
+                
+                // Example: Refresh button
+                const refreshBtn = document.getElementById('refreshStats');
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', () => {
+                        this.loadStats();
+                        window.toast.info('Dashboard refreshed');
+                    });
+                }
+            }
+        }
+
+        // Export functionality
+        function exportData() {
+            // Create sample data for export
+            const data = {
+                timestamp: new Date().toISOString(),
+                totalSearches: document.getElementById('totalSearches').textContent,
+                documentsIndexed: document.getElementById('documentsIndexed').textContent,
+                aiQueries: document.getElementById('aiQueries').textContent,
+                recentSearches: [
+                    { query: 'photo-ATRP methylene blue', type: 'Conversational AI', results: 24 },
+                    { query: 'polymerization kinetics', type: 'Standard Search', results: 156 },
+                    { query: 'copper catalysis ATRP', type: 'Conversational AI', results: 89 }
+                ]
+            };
+
+            // Create and download JSON file
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `atrp-dashboard-export-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            window.toast.success('Dashboard data exported successfully');
+        }
+
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.dashboard = new Dashboard();
+        });
+    </script>
+</body>
+</html>

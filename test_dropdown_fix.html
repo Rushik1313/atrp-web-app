@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Dropdown Fix</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Original parameters container */
+        .parameters-container {
+            display: flex;
+            gap: 64px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        /* Searched state - this is what should happen */
+        .search-container.searched .parameters-container {
+            position: fixed !important;
+            top: 18px !important;
+            right: 20px !important;
+            display: flex !important;
+            gap: 20px !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            margin-top: 0 !important;
+            z-index: 120 !important;
+            background: yellow; /* Temporary highlight */
+        }
+        
+        /* Hide Model and Year parameters in searched state, keep Mode visible */
+        .search-container.searched .parameters-container #modelParameter,
+        .search-container.searched .parameters-container #yearParameter {
+            display: none !important;
+        }
+        
+        /* Style the Mode parameter for searched state */
+        .search-container.searched .parameters-container #conversationalParameter {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 20px !important;
+            padding: 8px 16px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+            border: 3px solid red !important; /* Very visible for testing */
+        }
+
+        .parameter {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .parameter-label {
+            font-size: 24px;
+            font-weight: 500;
+            color: #1d1d1f;
+        }
+
+        .parameter-value {
+            font-size: 24px;
+            font-weight: 100;
+            color: #1d1d1f;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .search-input {
+            width: 600px;
+            height: 56px;
+            border: 1px solid #d3d3d3;
+            border-radius: 28px;
+            font-size: 24px;
+            padding: 0 28px;
+            margin: 20px;
+            display: block;
+        }
+
+        .test-button {
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-container {
+            text-align: center;
+            margin: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container" id="searchContainer">
+        <h1>Test: Mode Dropdown After Search</h1>
+        
+        <input type="text" class="search-input" placeholder="Enter search query" value="test query">
+        
+        <div class="parameters-container">
+            <div class="parameter" id="modelParameter">
+                <span class="parameter-label">Model</span>
+                <div class="parameter-value">
+                    <span>Gemini 2.0 Flash</span>
+                </div>
+            </div>
+            
+            <div class="parameter" id="yearParameter">
+                <span class="parameter-label">Year</span>
+                <div class="parameter-value">
+                    <span>2024</span>
+                </div>
+            </div>
+            
+            <div class="parameter" id="conversationalParameter">
+                <span class="parameter-label">Mode</span>
+                <div class="parameter-value">
+                    <span>Enhanced</span>
+                </div>
+            </div>
+        </div>
+        
+        <button class="test-button" onclick="toggleSearched()">
+            🔄 Toggle Search Mode (Test the fix)
+        </button>
+        
+        <div style="margin-top: 20px; padding: 20px; background: #e3f2fd; border-radius: 8px;">
+            <strong>Expected behavior:</strong><br>
+            1. Click the button above<br>
+            2. Model and Year dropdowns should disappear<br>
+            3. Mode dropdown should move to top-right corner with red border<br>
+            4. If this works, the fix is correct and it's a browser cache issue
+        </div>
+    </div>
+
+    <script>
+        function toggleSearched() {
+            const container = document.getElementById('searchContainer');
+            const isSearched = container.classList.contains('searched');
+            
+            if (isSearched) {
+                container.classList.remove('searched');
+                document.querySelector('.test-button').textContent = '🔄 Toggle Search Mode (Test the fix)';
+            } else {
+                container.classList.add('searched');
+                document.querySelector('.test-button').textContent = '🔄 Back to Normal Mode';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATRP Search Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007AFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056CC;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f9f9f9;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .error {
+            color: red;
+            background: #ffe6e6;
+            border-color: #ff9999;
+        }
+        .success {
+            color: green;
+            background: #e6ffe6;
+            border-color: #99ff99;
+        }
+        .loading {
+            color: blue;
+            background: #e6f3ff;
+            border-color: #99ccff;
+        }
+    </style>
+</head>
+<body>
+    <h1>ATRP Search Test Page</h1>
+    
+    <div class="test-section">
+        <h2>1. Test Conversational Context</h2>
+        <button onclick="testContext()">Test Context API</button>
+        <div id="contextResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Test Conversational Search</h2>
+        <div class="input-group">
+            <label>Query:</label>
+            <input type="text" id="searchQuery" value="What has HC done in 2024?" style="width: 300px;">
+        </div>
+        <div class="input-group">
+            <label>Year:</label>
+            <select id="searchYear">
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+            </select>
+        </div>
+        <button onclick="testConversationalSearch()">Test Conversational Search</button>
+        <div id="searchResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Test Conversational Streaming</h2>
+        <div class="input-group">
+            <label>Query:</label>
+            <input type="text" id="streamQuery" value="test query" style="width: 300px;">
+        </div>
+        <div class="input-group">
+            <label>Year:</label>
+            <select id="streamYear">
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+            </select>
+        </div>
+        <button onclick="testConversationalStream()">Test Conversational Streaming</button>
+        <button onclick="stopStream()">Stop Stream</button>
+        <div id="streamResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Test Standard Search</h2>
+        <div class="input-group">
+            <label>Query:</label>
+            <input type="text" id="standardQuery" value="test query" style="width: 300px;">
+        </div>
+        <div class="input-group">
+            <label>Year:</label>
+            <select id="standardYear">
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+            </select>
+        </div>
+        <button onclick="testStandardSearch()">Test Standard Search</button>
+        <div id="standardResult" class="result"></div>
+    </div>
+
+    <script>
+        let currentEventSource = null;
+        
+        function showResult(elementId, content, type = 'normal') {
+            const element = document.getElementById(elementId);
+            element.textContent = content;
+            element.className = `result ${type}`;
+        }
+        
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.textContent = 'Loading...';
+            element.className = 'result loading';
+        }
+        
+        async function testContext() {
+            showLoading('contextResult');
+            try {
+                const response = await fetch('/api/conversational/context');
+                const data = await response.json();
+                showResult('contextResult', JSON.stringify(data, null, 2), data.success ? 'success' : 'error');
+            } catch (error) {
+                showResult('contextResult', `Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testConversationalSearch() {
+            const query = document.getElementById('searchQuery').value;
+            const year = document.getElementById('searchYear').value;
+            
+            showLoading('searchResult');
+            try {
+                const params = new URLSearchParams({ query, year });
+                const response = await fetch(`/api/conversational/search?${params}`);
+                const data = await response.json();
+                showResult('searchResult', JSON.stringify(data, null, 2), data.success ? 'success' : 'error');
+            } catch (error) {
+                showResult('searchResult', `Error: ${error.message}`, 'error');
+            }
+        }
+        
+        function testConversationalStream() {
+            const query = document.getElementById('streamQuery').value;
+            const year = document.getElementById('streamYear').value;
+            
+            showLoading('streamResult');
+            
+            // Stop any existing stream
+            if (currentEventSource) {
+                currentEventSource.close();
+            }
+            
+            const params = new URLSearchParams({ query, year });
+            currentEventSource = new EventSource(`/api/conversational/stream?${params}`);
+            
+            let streamContent = '';
+            
+            currentEventSource.onmessage = function(event) {
+                console.log('Stream received:', event.data);
+                try {
+                    const data = JSON.parse(event.data);
+                    streamContent += JSON.stringify(data, null, 2) + '\n\n';
+                    showResult('streamResult', streamContent, 'success');
+                    
+                    if (data.content) {
+                        currentEventSource.close();
+                        currentEventSource = null;
+                    }
+                } catch (e) {
+                    streamContent += `Error parsing: ${event.data}\n\n`;
+                    showResult('streamResult', streamContent, 'error');
+                }
+            };
+            
+            currentEventSource.onerror = function(event) {
+                console.error('Stream error:', event);
+                streamContent += `Stream error: ${event.type}\n\n`;
+                showResult('streamResult', streamContent, 'error');
+                currentEventSource.close();
+                currentEventSource = null;
+            };
+        }
+        
+        function stopStream() {
+            if (currentEventSource) {
+                currentEventSource.close();
+                currentEventSource = null;
+                showResult('streamResult', 'Stream stopped by user', 'normal');
+            }
+        }
+        
+        async function testStandardSearch() {
+            const query = document.getElementById('standardQuery').value;
+            const year = document.getElementById('standardYear').value;
+            
+            showLoading('standardResult');
+            try {
+                const params = new URLSearchParams({ query, year });
+                const response = await fetch(`/api/search?${params}`);
+                const data = await response.json();
+                showResult('standardResult', JSON.stringify(data, null, 2), data.success ? 'success' : 'error');
+            } catch (error) {
+                showResult('standardResult', `Error: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html> 

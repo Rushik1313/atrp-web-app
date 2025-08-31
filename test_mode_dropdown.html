@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Mode Dropdown in Searched State</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .demo-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mock-searched-state {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        /* Simulated Mode dropdown in searched state */
+        .parameters-container-searched {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            display: flex;
+            gap: 20px;
+            z-index: 120;
+        }
+        
+        .parameter-searched {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 8px 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .parameter-label-searched {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .parameter-value-searched {
+            font-size: 16px;
+            padding: 4px 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dropdown-arrow-searched {
+            width: 12px;
+            height: 12px;
+            color: #666;
+        }
+        
+        .search-input-mock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 48px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            padding: 0 20px;
+            font-size: 18px;
+            background: white;
+        }
+        
+        .new-query-button-mock {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🧪 Mode Dropdown in Searched State - Demo</h1>
+        
+        <div class="demo-section">
+            <h2>✅ Enhanced Design: Mode Dropdown Visible After Search</h2>
+            <p><strong>New Behavior:</strong> When a search is performed, the Mode dropdown remains accessible in the top-right corner, allowing users to switch to Follow-up mode.</p>
+            
+            <div class="mock-searched-state">
+                <!-- New Query Button (left) -->
+                <button class="new-query-button-mock">← New Query</button>
+                
+                <!-- Search Input (center) -->
+                <input class="search-input-mock" value="most performed ATRP reactions" readonly>
+                
+                <!-- Mode Dropdown (right) -->
+                <div class="parameters-container-searched">
+                    <div class="parameter-searched">
+                        <div class="parameter-label-searched">Mode</div>
+                        <div class="parameter-value-searched">
+                            Enhanced
+                            <div class="dropdown-arrow-searched">▼</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎯 Benefits</h2>
+            <ul>
+                <li><strong>Follow-up Queries:</strong> Users can easily switch to "Follow-up" mode after getting initial results</li>
+                <li><strong>Mode Switching:</strong> Can change between Standard, Enhanced, Conversational, and Follow-up modes</li>
+                <li><strong>Clean Design:</strong> Only the Mode dropdown is shown (Model/Year hidden to reduce clutter)</li>
+                <li><strong>Accessible Position:</strong> Top-right corner - intuitive and non-intrusive</li>
+                <li><strong>Responsive:</strong> Adapts to different screen sizes</li>
+            </ul>
+        </div>
+        
+        <div class="demo-section">
+            <h2>📱 Responsive Behavior</h2>
+            <ul>
+                <li><strong>Desktop:</strong> Full-size dropdown in top-right corner</li>
+                <li><strong>Tablet:</strong> Slightly smaller, positioned at right edge</li>
+                <li><strong>Mobile:</strong> Compact design, smaller text and padding</li>
+            </ul>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🔄 User Flow</h2>
+            <ol>
+                <li>User performs initial search with any mode (Standard/Enhanced/Conversational)</li>
+                <li>Search results appear, and Mode dropdown remains visible in top-right</li>
+                <li>User can switch to "Follow-up" mode and ask specific questions about the results</li>
+                <li>Follow-up queries use citation-based intelligent analysis</li>
+                <li>User can switch back to other modes or start a new query</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+✅ Gemini 2.5 Flash LLM configured successfully
+✅ Gemini AI integration initialized
+✅ Enhanced backend modules imported successfully
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+Press CTRL+C to quit
+ * Restarting with stat
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSErrorOSError: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001f6f94c00 (most recent call first):
+  <no Python frame>
+: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001f6f94c00 (most recent call first):
+  <no Python frame>
+/opt/anaconda3/envs/ATRP/lib/python3.12/multiprocessing/resource_tracker.py:123: UserWarning: resource_tracker: process died unexpectedly, relaunching.  Some resources might leak.
+  warnings.warn('resource_tracker: process died unexpectedly, '
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001f6f94c00 (most recent call first):
+  <no Python frame>
